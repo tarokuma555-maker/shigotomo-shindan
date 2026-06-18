@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>シゴトモ診断｜社会人のタイプ別診断</title>
+<meta name="description" content="シゴトモ診断｜社会人のタイプ別診断。生年月日を入れるだけで、あなたを表す“仕事の相棒”と、本当に力を出せる働き方・相性のいいタイプがわかる。">
+
+<!-- ▼ SNS共有時のリンクプレビュー（og:url と og:image はデプロイ後に自分のURLへ） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="シゴトモ診断｜あなたの“仕事の相棒”タイプは？">
+<meta property="og:description" content="生年月日を入れるだけ。あなたの働き方の素質を、ひとつの仕事道具にたとえて診断します。">
+<meta property="og:site_name" content="シゴトモ診断">
+<meta property="og:url" content="https://tarokuma555-maker.github.io/shigotomo-shindan/">
+<!-- <meta property="og:image" content="https://tarokuma555-maker.github.io/shigotomo-shindan/ogp.png"> -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="シゴトモ診断｜あなたの“仕事の相棒”タイプは？">
+<meta name="twitter:description" content="生年月日を入れるだけ。あなたの働き方の素質を、ひとつの仕事道具にたとえて診断します。">
+<!-- ▲ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF5;
+    --grid:#E3EAF2;
+    --ink:#2C3A52;
+    --ink-soft:#5C6A82;
+    --coral:#F2795B;
+    --honey:#FFD45E;
+    --mint:#5FB7A2;
+    --graphite:#8A93A6;
+    --line-green:#06C755;
+    --tape:rgba(95,183,162,.45);
+    --tape2:rgba(242,121,91,.42);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:"Zen Maru Gothic",system-ui,sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.7;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 60px;}
+  .hand{font-family:"Klee One",serif;}
+
+  /* ---------- shared card ---------- */
+  .card{
+    position:relative;
+    background:#fff;
+    border:1px solid #ECE6DA;
+    border-radius:14px;
+    box-shadow:0 10px 30px -18px rgba(44,58,82,.45);
+    padding:30px 22px 26px;
+  }
+  .tape{
+    position:absolute;height:26px;width:108px;
+    background:var(--tape);
+    top:-12px;left:50%;transform:translateX(-50%) rotate(-2.5deg);
+    border-radius:2px;
+    box-shadow:0 1px 2px rgba(0,0,0,.06);
+  }
+  .tape::before,.tape::after{
+    content:"";position:absolute;top:0;bottom:0;width:8px;
+    background-image:linear-gradient(45deg,transparent 46%,rgba(255,255,255,.5) 46% 54%,transparent 54%);
+    background-size:8px 8px;
+  }
+  .tape::before{left:0;} .tape::after{right:0;}
+  .tape.coral{background:var(--tape2);}
+
+  /* ---------- start ---------- */
+  .eyebrow{
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    font-weight:700;letter-spacing:.14em;font-size:12px;
+    color:var(--mint);text-align:center;margin-bottom:14px;
+  }
+  .title{
+    font-family:"Klee One",serif;font-weight:600;
+    font-size:30px;line-height:1.45;text-align:center;letter-spacing:.01em;
+  }
+  .title b{
+    background:linear-gradient(transparent 62%,var(--honey) 62% 92%,transparent 92%);
+    padding:0 .1em;font-weight:600;
+  }
+  .lead{
+    text-align:center;color:var(--ink-soft);font-size:14.5px;
+    margin:18px 4px 4px;
+  }
+  .penrow{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:22px auto 2px;max-width:336px;}
+  .pchip{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #EEE7D8;border-radius:13px;}
+  .pchip svg{width:36px;height:36px;}
+  .meta{
+    text-align:center;font-size:12.5px;color:var(--graphite);
+    margin-top:22px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  }
+  .meta span{display:inline-flex;align-items:center;gap:5px;}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;border:none;cursor:pointer;
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:700;
+    font-size:17px;color:#fff;background:var(--coral);
+    padding:16px;border-radius:12px;
+    box-shadow:0 8px 18px -8px rgba(242,121,91,.8);
+    transition:transform .12s ease,box-shadow .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -8px rgba(242,121,91,.85);}
+  .btn:active{transform:translateY(0);}
+  .start-btn{margin-top:24px;}
+  .textlink{
+    display:block;width:100%;margin:14px auto 0;background:none;border:none;cursor:pointer;
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:13.5px;color:var(--mint);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .textlink:hover{text-decoration:underline;}
+  .gallery{display:flex;flex-direction:column;gap:10px;margin:22px 0 4px;}
+  .gcard{display:flex;align-items:center;gap:13px;padding:13px;border:1.5px solid #ECE5D6;border-radius:13px;background:#FCFBF7;}
+  .advisor{display:flex;align-items:center;gap:13px;margin:18px 0 4px;}
+  .advisor-ic{flex:none;width:62px;height:62px;display:flex;align-items:center;justify-content:center;background:#FFF7E8;border:1.5px solid #F1DDA8;border-radius:16px;}
+  .advisor-ic svg{width:48px;height:48px;}
+  .advisor-nm{font-family:"Klee One",serif;font-weight:600;font-size:20px;color:var(--ink);}
+  .advisor-role{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .advisor-lead{font-size:14px;color:#3A4860;line-height:1.8;margin:14px 0 18px;}
+  .ctabs{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;}
+  .ctab{flex:none;width:46px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#FCFBF7;border:1.5px solid #E7E0D2;border-radius:12px;transition:border-color .14s ease,background .14s ease;-webkit-tap-highlight-color:transparent;}
+  .ctab svg{width:34px;height:34px;}
+  .ctab:hover{border-color:var(--mint);}
+  .ctab.on{border-color:var(--coral);background:#FFF1EC;}
+  .advice{margin-top:6px;}
+  .advice-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .advice-ic{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #EEE7D8;border-radius:13px;}
+  .advice-ic svg{width:38px;height:38px;}
+  .advice-for{font-family:"Klee One",serif;font-weight:600;font-size:17px;color:var(--ink);}
+  .advice-sub{font-size:12px;color:var(--ink-soft);margin-top:1px;}
+  .advice-cheer{background:#FFF7E8;border-left:3px solid #E6A23C;padding:13px 15px;border-radius:0 10px 10px 0;font-size:14px;color:#6A4E22;margin:4px 0 6px;line-height:1.6;}
+  .gcard .gi{flex:none;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #EEE7D8;border-radius:13px;}
+  .gcard .gi svg{width:40px;height:40px;}
+  .gcard .gt{flex:1;min-width:0;}
+  .gcard .gn{font-family:"Klee One",serif;font-weight:600;font-size:16px;color:var(--ink);line-height:1.3;}
+  .gcard .gc{font-size:12.5px;color:var(--ink-soft);margin:3px 0 7px;line-height:1.4;}
+  .gcard .gtags{display:flex;flex-wrap:wrap;gap:5px;}
+  .gcard .gtags span{font-size:10.5px;font-weight:700;color:var(--ink);background:#FFF4D6;border:1px solid #F4DE97;border-radius:12px;padding:2px 8px;}
+  .gcard .gtags span::before{content:"#";color:var(--coral);}
+  .form{margin-top:24px;text-align:left;}
+  .flabel{
+    display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;
+    font-size:12.5px;letter-spacing:.06em;color:var(--ink-soft);margin:0 0 8px 2px;
+  }
+  .flabel + .gender{margin-top:0;}
+  .dob{display:flex;gap:8px;margin-bottom:18px;}
+  .sel{position:relative;flex:1;}
+  .sel:first-child{flex:1.3;}
+  .sel::after{
+    content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;
+    border-right:2px solid var(--graphite);border-bottom:2px solid var(--graphite);
+    transform:translateY(-70%) rotate(45deg);pointer-events:none;
+  }
+  .sel select{
+    appearance:none;-webkit-appearance:none;width:100%;
+    font-family:"Zen Maru Gothic",sans-serif;font-size:15px;font-weight:500;color:var(--ink);
+    background:#FCFBF7;border:1.5px solid #E7E0D2;border-radius:11px;
+    padding:13px 30px 13px 13px;cursor:pointer;
+  }
+  .sel select:focus{outline:none;border-color:var(--mint);background:#fff;}
+  .gender{display:flex;gap:8px;}
+  .gbtn{
+    flex:1;cursor:pointer;font-family:"Zen Maru Gothic",sans-serif;font-weight:500;font-size:14px;
+    color:var(--ink);background:#FCFBF7;border:1.5px solid #E7E0D2;border-radius:11px;padding:13px 6px;
+    transition:border-color .14s ease,background .14s ease,color .14s ease;-webkit-tap-highlight-color:transparent;
+  }
+  .gbtn:hover{border-color:var(--mint);}
+  .gbtn.on{border-color:var(--coral);background:#FFF1EC;color:var(--coral);font-weight:700;}
+  .err{min-height:18px;margin:11px 2px 0;font-size:12.5px;color:#D7553B;font-weight:500;}
+
+  /* ---------- progress ---------- */
+  .progress{margin-bottom:18px;}
+  .progress-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;
+    font-size:12px;color:var(--ink-soft);margin-bottom:7px;letter-spacing:.06em;
+  }
+  .progress-top .now{font-size:20px;color:var(--coral);}
+  .bar{height:13px;border-radius:7px;background:#EFEBE1;overflow:hidden;position:relative;}
+  .bar i{
+    display:block;height:100%;width:0;
+    background:repeating-linear-gradient(90deg,var(--honey),var(--honey) 10px,#FFDD7A 10px,#FFDD7A 20px);
+    border-radius:7px;transition:width .4s cubic-bezier(.2,.7,.2,1);
+  }
+
+  /* ---------- question ---------- */
+  .qnum{font-family:"Klee One",serif;color:var(--mint);font-size:15px;margin-bottom:6px;}
+  .question{
+    font-family:"Klee One",serif;font-weight:600;font-size:21px;line-height:1.55;
+    margin-bottom:22px;
+  }
+  .opts{display:flex;flex-direction:column;gap:11px;}
+  .opt{
+    text-align:left;cursor:pointer;
+    font-family:"Zen Maru Gothic",sans-serif;font-size:15px;font-weight:500;
+    color:var(--ink);background:#FCFBF7;
+    border:1.5px solid #E7E0D2;border-radius:11px;
+    padding:14px 14px 14px 46px;position:relative;line-height:1.5;
+    transition:border-color .14s ease,background .14s ease,transform .1s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .opt::before{
+    content:"";position:absolute;left:15px;top:50%;transform:translateY(-50%);
+    width:18px;height:18px;border-radius:50%;
+    border:2px solid #D7CDB8;background:#fff;transition:all .14s ease;
+  }
+  .opt:hover{border-color:var(--mint);background:#fff;}
+  .opt:hover::before{border-color:var(--mint);}
+  .opt.pick{border-color:var(--coral);background:#FFF6F2;}
+  .opt.pick::before{border-color:var(--coral);background:var(--coral);box-shadow:inset 0 0 0 3px #fff;}
+
+  .backlink{
+    display:block;margin:18px auto 0;background:none;border:none;cursor:pointer;
+    font-family:"Zen Maru Gothic",sans-serif;color:var(--graphite);font-size:13px;
+  }
+  .backlink:hover{color:var(--ink-soft);text-decoration:underline;}
+
+  /* ---------- result ---------- */
+  .res-head{text-align:center;margin-bottom:6px;}
+  .res-label{
+    font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:12px;
+    letter-spacing:.14em;color:var(--mint);
+  }
+  .res-icon{margin:14px auto 10px;width:96px;height:96px;display:flex;align-items:center;justify-content:center;}
+  .res-icon svg{width:88px;height:88px;}
+  .res-name{font-family:"Klee One",serif;font-weight:600;font-size:25px;line-height:1.4;}
+  .res-name small{display:block;font-size:13px;color:var(--graphite);font-weight:400;margin-top:2px;letter-spacing:.04em;}
+  .res-catch{
+    font-family:"Klee One",serif;font-size:17px;text-align:center;
+    margin:16px auto 22px;color:var(--ink);
+    background:linear-gradient(transparent 64%,var(--tape) 64% 94%,transparent 94%);
+    display:table;padding:0 .25em;
+  }
+  .sec-tag{
+    display:inline-block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;
+    font-size:11.5px;letter-spacing:.08em;color:#fff;background:var(--ink);
+    padding:3px 11px;border-radius:20px;margin-bottom:12px;
+  }
+  .sec-tag.mint{background:var(--mint);}
+  .res-catch + .tags{margin-top:-8px;}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:0 0 22px;}
+  .tags .tag{
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:12.5px;color:var(--ink);
+    background:#FFF4D6;border:1.5px solid #F4DE97;border-radius:20px;padding:5px 13px;
+  }
+  .tags .tag::before{content:"#";color:var(--coral);margin-right:1px;}
+  .body-txt{font-size:14.5px;line-height:1.85;color:#3A4860;}
+  .body-txt.aru{
+    background:#FBF6EC;border-left:3px solid var(--honey);
+    padding:13px 15px;border-radius:0 10px 10px 0;font-size:14px;color:#4A4332;
+  }
+  span.sec-tag + .strengths{margin-top:0;}
+  span.sec-tag + .body-txt.aru{margin-top:0;}
+  .stats{display:flex;flex-direction:column;gap:9px;margin:0 0 24px;}
+  .stat{display:flex;align-items:center;gap:10px;}
+  .stat-l{flex:none;width:54px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;font-weight:700;color:var(--ink-soft);}
+  .stat-bar{flex:1;height:11px;background:#EFEBE1;border-radius:6px;overflow:hidden;}
+  .stat-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--mint),#80D2C0);}
+  .stylelist{list-style:none;margin:0 0 24px;display:flex;flex-direction:column;gap:8px;}
+  .stylelist li{position:relative;padding-left:18px;font-size:14px;color:#3A4860;line-height:1.65;}
+  .stylelist li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--coral);}
+  .body-txt.motiv{
+    background:#FFF1EC;border-left:3px solid var(--coral);
+    padding:13px 15px;border-radius:0 10px 10px 0;font-size:14px;color:#5A3A30;margin-bottom:24px;
+  }
+  .body-txt.warn{
+    background:#FFF6EC;border-left:3px solid #E89A3C;
+    padding:13px 15px;border-radius:0 10px 10px 0;font-size:14px;color:#6A4A22;margin-bottom:24px;
+  }
+  .match{display:flex;flex-direction:column;gap:10px;margin:0 0 24px;}
+  .match .m{display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px;border:1.5px solid #ECE5D6;background:#FCFBF7;}
+  .match .m.good{border-color:#BFE6DA;background:#F1FAF7;}
+  .match .m.warn{border-color:#F3D9B0;background:#FEF8EF;}
+  .match .m .mi{flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;}
+  .match .m .mi svg{width:30px;height:30px;}
+  .match .m .mt{flex:1;min-width:0;}
+  .match .m .mt .badge{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:11px;letter-spacing:.05em;}
+  .match .m.good .badge{color:var(--mint);}
+  .match .m.warn .badge{color:#D98A2B;}
+  .match .m .mt .mn{font-family:"Klee One",serif;font-weight:600;font-size:15px;color:var(--ink);margin:1px 0 2px;}
+  .match .m .mt .mr{font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+  .strengths{list-style:none;margin:0 0 24px;display:flex;flex-direction:column;gap:9px;}
+  .strengths li{
+    position:relative;padding:11px 13px 11px 40px;background:#F4FAF8;
+    border-radius:10px;font-size:14px;font-weight:500;color:#2F4A43;line-height:1.5;
+  }
+  .strengths li::before{
+    content:"";position:absolute;left:13px;top:13px;width:16px;height:16px;
+    border-radius:4px;background:var(--mint);
+  }
+  .strengths li::after{
+    content:"✓";position:absolute;left:16px;top:9px;color:#fff;font-size:13px;font-weight:700;
+  }
+
+  /* ---------- locked ---------- */
+  .cut{
+    position:relative;margin:30px 0 24px;border-top:2px dashed #CFC6B4;
+  }
+  .cut span{
+    position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 12px;font-size:12px;color:var(--graphite);
+    font-family:"Zen Maru Gothic",sans-serif;
+  }
+  .locked{position:relative;border-radius:13px;overflow:hidden;}
+  .locked-inner{padding:22px 18px;background:linear-gradient(180deg,#FBF7EF,#F3EEE2);}
+  .locked-title{
+    font-family:"Klee One",serif;font-weight:600;font-size:17px;text-align:center;margin-bottom:4px;
+  }
+  .locked-sub{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-bottom:16px;}
+  .peek{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .peek li{
+    display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#4A566C;
+    background:#fff;border:1px solid #ECE5D6;border-radius:9px;padding:11px 13px;
+  }
+  .peek li .ico{
+    flex:none;width:24px;height:24px;border-radius:7px;background:var(--honey);
+    display:flex;align-items:center;justify-content:center;font-size:13px;
+  }
+  .peek li b{font-weight:700;color:var(--ink);}
+  .peek .blur{
+    margin-left:auto;height:9px;width:54px;border-radius:5px;
+    background:repeating-linear-gradient(90deg,#DBD3C2,#DBD3C2 6px,#E9E3D5 6px,#E9E3D5 12px);
+    filter:blur(.4px);
+  }
+  .line-cta{margin-top:18px;}
+  .btn.line{background:var(--line-green);box-shadow:0 8px 18px -8px rgba(6,199,85,.85);}
+  .btn.line:hover{box-shadow:0 12px 22px -8px rgba(6,199,85,.9);}
+  .keyword{
+    text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:12px;line-height:1.7;
+  }
+  .keyword b{
+    font-family:"Klee One",serif;color:var(--coral);font-size:15px;
+    background:linear-gradient(transparent 60%,var(--honey) 60% 92%,transparent 92%);padding:0 .2em;
+  }
+
+  .shared-note{
+    background:var(--honey);color:#5A4712;font-weight:700;font-size:12.5px;text-align:center;
+    padding:8px;border-radius:9px;margin-bottom:16px;
+  }
+  .share-box{margin-top:26px;text-align:center;}
+  .share-h{font-size:15px;color:var(--ink);margin-bottom:12px;}
+  .share-row{display:flex;gap:8px;}
+  .sbtn{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:16px;color:var(--ink);
+    background:#FCFBF7;border:1.5px solid #E7E0D2;border-radius:12px;padding:11px 4px 9px;
+    transition:border-color .14s ease,background .14s ease,transform .1s ease;-webkit-tap-highlight-color:transparent;
+  }
+  .sbtn span{font-size:11px;font-weight:500;color:var(--ink-soft);}
+  .sbtn:hover{border-color:var(--mint);background:#fff;transform:translateY(-1px);}
+  .sbtn:active{transform:translateY(0);}
+  .sbtn.x{font-family:"Zen Kaku Gothic New",sans-serif;}
+  .sbtn.line{font-size:13px;color:var(--line-green);}
+  .sbtn.copied{border-color:var(--mint);background:#EAF8F3;color:var(--mint);}
+  .res-foot{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+  .btn.ghost{
+    background:#fff;color:var(--ink);border:1.5px solid #E2DBCC;
+    box-shadow:none;font-size:15px;
+  }
+  .btn.ghost:hover{box-shadow:none;border-color:var(--graphite);transform:translateY(-1px);}
+  .btn.share{background:var(--ink);box-shadow:0 8px 18px -10px rgba(44,58,82,.8);font-size:15px;}
+
+  .footnote{text-align:center;font-size:11px;color:var(--graphite);margin-top:26px;line-height:1.7;}
+
+  /* ---------- view switching / motion ---------- */
+  .view{display:none;}
+  .view.on{display:block;animation:rise .42s cubic-bezier(.2,.7,.2,1);}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .pop{animation:pop .5s cubic-bezier(.2,.8,.2,1);}
+  @keyframes pop{0%{transform:scale(.6);opacity:0;}60%{transform:scale(1.08);}100%{transform:scale(1);opacity:1;}}
+  @media (prefers-reduced-motion:reduce){
+    .view.on,.pop,.bar i{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ START ============ -->
+  <section id="view-start" class="view on">
+    <div class="card">
+      <div class="tape"></div>
+      <p class="eyebrow">SHIGOTOMO ｜ 社会人タイプ別診断</p>
+      <h1 class="title">あなたの<br><b>シゴトモ</b>は？</h1>
+      <div class="penrow" id="startPens"></div>
+      <p class="lead">“シゴトモ”は、あなたを表す仕事の相棒。<br>生年月日を入れるだけで、<br>本当に力を出せる“働き方”がわかります。</p>
+
+      <div class="form">
+        <label class="flabel">生年月日</label>
+        <div class="dob">
+          <div class="sel"><select id="inYear" aria-label="生まれた年"></select></div>
+          <div class="sel"><select id="inMonth" aria-label="生まれた月"></select></div>
+          <div class="sel"><select id="inDay" aria-label="生まれた日"></select></div>
+        </div>
+        <label class="flabel">性別</label>
+        <div class="gender" id="genderRow">
+          <button type="button" class="gbtn" data-g="female">女性</button>
+          <button type="button" class="gbtn" data-g="male">男性</button>
+          <button type="button" class="gbtn" data-g="other">回答しない</button>
+        </div>
+        <p class="err" id="formErr"></p>
+      </div>
+
+      <button class="btn start-btn" onclick="diagnose()">シゴトモを診断する</button>
+      <button class="textlink" onclick="show('gallery')">どんなシゴトモがいる？ 12種類を見る →</button>
+      <button class="textlink" onclick="openCareer(resultType)">アカリ先生の転職アドバイスを見る →</button>
+    </div>
+    <p class="footnote">生年月日をもとに、あなたのシゴトモを導き出します。</p>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="view-gallery" class="view">
+    <div class="card">
+      <div class="tape"></div>
+      <p class="eyebrow">SHIGOTOMO ZUKAN</p>
+      <h1 class="title">12種類の<br><b>シゴトモ</b>たち</h1>
+      <p class="lead">あなたを表す“仕事の相棒”は、ぜんぶで12種類。<br>さて、あなたはどのタイプ？</p>
+      <div class="gallery" id="galleryGrid"></div>
+      <button class="btn start-btn" onclick="show('start')">自分のシゴトモを診断する</button>
+    </div>
+    <p class="footnote">生年月日を入れるだけで、自分のシゴトモがわかります。</p>
+  </section>
+
+  <!-- ============ CAREER ADVICE ============ -->
+  <section id="view-career" class="view">
+    <div class="card">
+      <div class="tape coral"></div>
+      <p class="eyebrow">CAREER ADVICE</p>
+      <div class="advisor">
+        <span class="advisor-ic" id="advisorIc"></span>
+        <div class="advisor-tx">
+          <div class="advisor-nm" id="advisorNm"></div>
+          <div class="advisor-role" id="advisorRole"></div>
+        </div>
+      </div>
+      <p class="advisor-lead" id="advisorLead"></p>
+
+      <div class="ctabs" id="careerTabs"></div>
+      <div class="advice" id="adviceBox"></div>
+
+      <div class="line-cta">
+        <a class="btn line" id="lineBtn2" href="#" target="_blank" rel="noopener">アカリ先生にLINEで相談する</a>
+      </div>
+
+      <div class="res-foot">
+        <button class="btn ghost" onclick="show('start')">トップにもどる</button>
+      </div>
+    </div>
+    <p class="footnote">※ アドバイスはタイプ傾向にもとづく一般的な目安です。</p>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="view-result" class="view">
+    <div class="card">
+      <div class="tape"></div>
+      <div class="shared-note" id="sharedNote" style="display:none">📩 友だちがシェアした診断結果です</div>
+      <div class="res-head">
+        <p class="res-label">あなたのシゴトモは…</p>
+        <div class="res-icon pop" id="rIcon"></div>
+        <h3 class="res-name" id="rName"></h3>
+      </div>
+      <p class="res-catch hand" id="rCatch"></p>
+
+      <div class="tags" id="rTags"></div>
+
+      <span class="sec-tag">基本のキャラクター</span>
+      <p class="body-txt" id="rPersona"></p>
+
+      <span class="sec-tag mint">あなたの強み</span>
+      <ul class="strengths" id="rStrengths"></ul>
+
+      <span class="sec-tag">仕事のステータス</span>
+      <div class="stats" id="rStats"></div>
+
+      <span class="sec-tag mint">仕事のスタイル</span>
+      <ul class="stylelist" id="rStyle"></ul>
+
+      <span class="sec-tag">やる気スイッチ</span>
+      <p class="body-txt motiv" id="rMotiv"></p>
+
+      <span class="sec-tag">シゴトモあるある</span>
+      <p class="body-txt aru" id="rAru"></p>
+
+      <span class="sec-tag mint">輝ける職場環境</span>
+      <p class="body-txt" id="rEnv"></p>
+
+      <span class="sec-tag">気をつけたい落とし穴</span>
+      <p class="body-txt warn" id="rPitfall"></p>
+
+      <span class="sec-tag mint">相性のいいタイプ／要注意タイプ</span>
+      <div class="match" id="rMatch"></div>
+
+      <div class="cut"><span>✂ 最後の答えは、ここから先 ✂</span></div>
+
+      <div class="locked">
+        <div class="locked-inner">
+          <p class="locked-title hand">最後にいちばん大事な“答え”を。</p>
+          <p class="locked-sub">あなたが次に取るべき転職アクションは、LINEで。</p>
+          <ul class="peek">
+            <li><span class="ico">🚀</span><b>あなたへの転職アクション</b><span class="blur"></span></li>
+          </ul>
+          <div class="line-cta">
+            <a class="btn line" id="lineBtn" href="#" target="_blank" rel="noopener">LINEで“答え”を受け取る</a>
+          </div>
+          <p class="keyword">友だち追加して、合言葉<br><b id="rKeyword"></b><br>と送ると、あなた専用のアクションが届きます。</p>
+        </div>
+      </div>
+
+      <div class="share-box">
+        <p class="share-h hand">結果を友だちにシェアする</p>
+        <div class="share-row">
+          <button class="sbtn" id="sNative" onclick="shareNative()" aria-label="シェア">📤<span>シェア</span></button>
+          <button class="sbtn x" onclick="shareX()" aria-label="Xでシェア">𝕏<span>ポスト</span></button>
+          <button class="sbtn line" onclick="shareLine()" aria-label="LINEでシェア">LINE<span>送る</span></button>
+          <button class="sbtn" id="sCopy" onclick="copyLink()" aria-label="リンクをコピー">🔗<span id="copyLbl">リンク</span></button>
+        </div>
+      </div>
+
+      <div class="res-foot">
+        <button class="btn ghost" onclick="openCareer(resultType)">アカリ先生の転職アドバイスを見る</button>
+        <button class="btn ghost" id="restartBtn" onclick="restart()">もう一度診断する</button>
+      </div>
+    </div>
+    <p class="footnote">※ オリジナルのエンタメ診断です。働き方を考えるヒントとしてお楽しみください。</p>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================
+   ▼ 設定：ここだけ自分用に書き換えてください
+   ========================================================= */
+const LINE_URL  = "https://lin.ee/XXXXXXX";              // ← あなたのLINE公式アカウントURL
+const SHARE_URL = "https://tarokuma555-maker.github.io/shigotomo-shindan/"; // ← 診断ページの公開URL
+/* ========================================================= */
+
+/* ---------- stationery type data (12) ---------- */
+const TYPES = {
+  pen:{ name:"クールデザイン万年筆", color:"#3B4A66", key:"万年筆",
+    catch:"ありきたりは、いちばん退屈。",
+    persona:"感度が高く、洗練されたものに自然と目がいくタイプ。仕事でも“それっぽい正解”より、本質的にカッコいい仕事を選びたい人。新しい環境やトレンドにワクワクできる一方、ダサい・古いと感じた瞬間に一気に熱が冷めるところも。",
+    s:["第一印象とアウトプットの“見せ方”が上手","新しいものを世に広める嗅覚がある", "場の空気を一段おしゃれに変える存在感"], tags:["洗練","トレンド感度","本質志向"], aru:"“それ、もう古くない？”が口グセになりがち。", stats:[3,2,2,5,3], style:["完成度より“世界観”にこだわる","平凡な指示にも、つい一工夫を足したくなる"], motiv:"「センスいいね」と認められた瞬間。", env:"裁量とブランド感のあるベンチャーや事業会社。古い慣習でガチガチの現場は窒息しやすい。", pitfall:"飽きると一気に熱が冷め、評価を待たずに辞めてしまいがち。", best:"mechpen", bestR:"スピード感が噛み合い、形にするのが速い名コンビ。", caution:"eraser", cautionR:"進むテンポが真逆で、かみ合いにくい。" },
+  marker:{ name:"天才肌の蛍光ペン", color:"#E8B22E", key:"蛍光ペン",
+    catch:"ノッてる時の自分が、本当の実力。",
+    persona:"ふだんは自由でつかみどころがないのに、スイッチが入ると誰も追いつけないスピードで突き抜ける天才肌。ルールでガチガチに縛られると窒息するけれど、裁量と“余白”がある環境では一気に輝く。",
+    s:["ゼロから何かを生み出すひらめき","空気を明るく塗り替えるムード", "理屈を超えた直感で、正解を引き当てる"], tags:["自由人","ひらめき","気分屋"], aru:"ノッてる日とダメな日の差が、自分でも激しい。", stats:[3,2,1,5,2], style:["興味が乗った仕事は、驚異的な集中力で進める","ルーティンワークは気づくと後回しになりがち"], motiv:"自由に任され、ワクワクできるテーマに出会えたとき。", env:"余白と自由のある企画・クリエイティブ職。裁量が大きいほど輝く。", pitfall:"ノリ任せで成果にムラが出やすい。土台づくりは苦手。", best:"pencil", bestR:"素直さに助けられ、伸び伸び動ける。", caution:"ruler", cautionR:"自由さと几帳面さがぶつかりやすい。" },
+  sticky:{ name:"気くばり付箋", color:"#F19DB6", key:"付箋",
+    catch:"ひとりの成果より、みんなの『ありがとう』。",
+    persona:"人の気持ちに敏感で、チームの潤滑油になれるタイプ。誰かの役に立てている実感が、いちばんの燃料。一方で、孤立した環境や“競争だけ”の職場では本来の力を出しにくい。",
+    s:["周囲を支え、場を居心地よくする","細かい気づきと面倒見の良さ", "誰かの“ちょっとした困った”にすぐ気づく"], tags:["気くばり","聞き上手","チーム派"], aru:"頼まれごとを断れず、気づけば仕事が山盛り。", stats:[2,5,4,2,2], style:["頼まれる前に、周りの様子をうかがって動く","自分の手柄より、チームの空気を優先する"], motiv:"「あなたのおかげ」と感謝されたとき。", env:"チーム連携で人に感謝される仕事（CS・HR・コーディネーターなど）。", pitfall:"頼まれごとを抱えて、自分のことが後回しになりがち。", best:"glue", bestR:"安心して支え合える、居心地のいい相棒。", caution:"compass", cautionR:"距離感がつかめず、すれ違いやすい。" },
+  glue:{ name:"安心スティックのり", color:"#C28E5A", key:"のり",
+    catch:"派手じゃなくていい。信頼されるのが強み。",
+    persona:"物腰やわらかく、いつの間にか人と人を“くっつけて”いる安定タイプ。年上や取引先からの信頼が厚く、長く同じ場所で価値を積み上げられる人。急な変化やスピード勝負はやや苦手。",
+    s:["誰とでも自然に馴染む安心感","じわじわ効く信頼の積み上げ", "年上や取引先に、いつの間にか可愛がられている"], tags:["安定感","信頼","世渡り上手"], aru:"「あの人がいると安心」と言われがち。", stats:[2,4,5,2,3], style:["急がず確実に、じっくり信頼を積み上げる","対立を避け、間を取り持つ立ち回りが得意"], motiv:"信頼されて、長く頼りにされていると感じたとき。", env:"信頼を積み上げられる安定企業や、長期プロジェクト。", pitfall:"急な変化やスピード勝負では出遅れやすい。", best:"sticky", bestR:"気づかい同士で、ストレスなく組める。", caution:"mechpen", cautionR:"テンポが合わず、振り回されやすい。" },
+  correct:{ name:"要領よし修正テープ", color:"#EE8A3C", key:"修正テープ",
+    catch:"失敗は、サッと上書きすればいい。",
+    persona:"器用で切り替えが早く、つまずいてもすぐリカバリーできる要領のよさが武器。褒められると一気に伸びるタイプで、楽しさを感じられる職場だと無敵。退屈な作業の繰り返しには弱い。",
+    s:["トラブル時の立て直しの早さ","器用にこなすマルチタスク", "空気を読んで、その場で最適解を出す"], tags:["要領◎","切り替え早い","褒め伸び"], aru:"飽きると、露骨にテンションが下がる。", stats:[4,3,2,4,2], style:["走りながら考え、ダメなら即やり直す","場の空気をつかんで、立ち回りを変えるのが上手"], motiv:"うまくいって、まわりに褒められたとき。", env:"変化が多く、成果がすぐ評価・称賛される職場。", pitfall:"単調な作業が続くと、一気に失速してしまう。", best:"scissors", bestR:"決める人と組むと最強。役割がはっきりする。", caution:"compass", cautionR:"ペースとノリが合いにくい。" },
+  pencil:{ name:"まっすぐ鉛筆", color:"#8FBF6A", key:"鉛筆",
+    catch:"何度でも、まっすぐ書き直せる。",
+    persona:"素直で繊細、人懐っこくて愛されるタイプ。失敗してもやり直せる柔らかさを持つ反面、強い言葉やピリついた空気に傷つきやすい一面も。安心できる人がそばにいると本領を発揮する。",
+    s:["素直に吸収する成長スピード","人に可愛がられ応援される力", "教えたくなる・応援したくなる雰囲気がある"], tags:["素直","繊細","愛されキャラ"], aru:"キツい言い方をされると、しばらく引きずる。", stats:[2,4,3,3,1], style:["教わったことを素直に吸収して伸びる","厳しい場より、応援される場で力を出す"], motiv:"成長を実感でき、ちゃんと見てもらえているとき。", env:"心理的安全性が高く、しっかり育ててもらえる環境。", pitfall:"強い言葉が飛び交う職場では、消耗しやすい。", best:"marker", bestR:"明るさに引き上げてもらえる関係。", caution:"scissors", cautionR:"圧が強く、萎縮してしまいやすい。" },
+  compass:{ name:"こだわりコンパス", color:"#3E8E8A", key:"コンパス",
+    catch:"群れない。でも、誰より深い。",
+    persona:"自分の世界とペースを大切にする一匹狼。マニュアル通りより、自分なりのこだわりで深く突き詰めたいタイプ。専門性で勝負できる環境では強いが、ベタベタした人間関係や同調圧力は苦手。",
+    s:["ブレない自分軸と専門性","人がやらない領域を掘り下げる力", "人がやりたがらない領域を、コツコツ深める"], tags:["一匹狼","自分軸","職人気質"], aru:"飲み会より、ひとり時間で回復するタイプ。", stats:[3,1,3,4,2], style:["自分の手順とこだわりで、黙々と進める","納得できない指示には、内心で距離を置く"], motiv:"自分のこだわりや専門性が活きる仕事を任されたとき。", env:"専門性で勝負できる裁量職・スペシャリスト枠。", pitfall:"同調圧力やベタつく人間関係で消耗しやすい。", best:"ruler", bestR:"互いの世界を尊重し合える好相性。", caution:"sticky", cautionR:"距離の詰め方が合わずに疲れがち。" },
+  scissors:{ name:"決断ハサミ", color:"#E0573F", key:"ハサミ",
+    catch:"迷ったら、自分が決める。",
+    persona:"生まれながらのリーダー気質。決断が早く、人を引っ張る力がある。評価され、任され、目立てる場所でこそ燃えるタイプ。プライドが高いぶん、軽く扱われる・実力を認められない環境ではストレスが溜まる。",
+    s:["スパッと決める決断力","人を巻き込み前に進める推進力", "迷うチームを“こっちだ”と引っ張れる"], tags:["リーダー","即決","負けず嫌い"], aru:"軽く扱われると、一気にやる気を失う。", stats:[4,2,2,3,5], style:["結論から決めて、後から周りを動かす","責任の重い仕事ほど燃えるタイプ"], motiv:"裁量を持って、自分の判断で動けるとき。", env:"実力主義で、任され、目立てる場。", pitfall:"軽く扱われると、一気にやる気を失う。", best:"stapler", bestR:"参謀がそばにいると、一気に伸びる。", caution:"pencil", cautionR:"強さで相手を萎縮させてしまいがち。" },
+  stapler:{ name:"親分ホッチキス", color:"#D9A323", key:"ホッチキス",
+    catch:"バラバラなものを、ひとつにまとめる。",
+    persona:"面倒見がよく、気づけば周りをまとめている親分肌。正義感が強く、頼られると放っておけないタイプ。チームの要として力を発揮するが、抱え込みすぎて自分が後回しになりがち。",
+    s:["人とタスクをまとめる統率力","筋を通す責任感と安心感", "後輩や同僚から「兄貴／姉貴」と慕われる"], tags:["親分肌","面倒見","正義感"], aru:"頼られると断れず、自分の仕事が後回しに。", stats:[3,4,4,2,5], style:["気づけば全体を見て、抜けを拾っている","後輩のフォローまで、自分の仕事だと思っている"], motiv:"チームや後輩から頼られていると感じたとき。", env:"チームの要になれるマネジメント・まとめ役のポジション。", pitfall:"抱え込みすぎて、自分が燃え尽きやすい。", best:"scissors", bestR:"攻めと守りで噛み合う黄金コンビ。", caution:"marker", cautionR:"自由すぎて、つい手を焼かされる。" },
+  mechpen:{ name:"スピードシャープペン", color:"#3FA0DC", key:"シャープペン",
+    catch:"考えるより、まず走る。",
+    persona:"とにかく行動とスピードが武器。目標が決まれば一直線に駆け抜ける反面、芯が切れる（＝飽きる）のも早い。次々と新しいゴールがある環境で輝くタイプ。停滞した職場ではエネルギーを持て余す。",
+    s:["圧倒的な行動量とスピード","目標へ最短で向かう瞬発力", "立ち上がりの速さで、周りを置き去りにする"], tags:["行動派","スピード","目標達成"], aru:"やると決めたら即着手、でも飽きるのも早い。", stats:[5,2,1,3,3], style:["とにかく着手が早い。動きながら整える","成果が見えない仕事はテンションが続かない"], motiv:"新しい目標ができて、走り出せるとき。", env:"目標が次々生まれる、成長フェーズの組織。", pitfall:"芯が切れる＝飽きるのが早く、続かないことも。", best:"pen", bestR:"スピードとセンスが噛み合う好相性。", caution:"glue", cautionR:"テンポが鈍く感じて、もどかしくなりがち。" },
+  eraser:{ name:"粘り強消しゴム", color:"#7C8AA6", key:"消しゴム",
+    catch:"コツコツが、いちばん消えない実績になる。",
+    persona:"努力家で丁寧、地道な積み重ねを苦にしない職人タイプ。派手さはなくても、気づけば誰より信頼される存在に。慎重なぶん腰が重い時もあるが、一度やると決めたら粘り強くやり切る。",
+    s:["ブレない継続力と丁寧さ","任せて安心の安定感", "派手さはなくても、最後まで投げ出さない"], tags:["努力家","丁寧","粘り強い"], aru:"腰は重いけど、一度やり出すと止まらない。", stats:[2,3,5,2,2], style:["手を抜かず、最後の詰めまで丁寧にやる","派手な提案より、地道な改善で信頼を得る"], motiv:"積み重ねが形になり、実績として認められたとき。", env:"丁寧さと継続が評価される、専門・職人系の仕事。", pitfall:"腰が重く、チャンスを逃しやすい。", best:"stapler", bestR:"丁寧さと統率で、堅い信頼を築ける。", caution:"pen", cautionR:"価値観とテンポが噛み合いにくい。" },
+  ruler:{ name:"マイペース定規", color:"#9A86D4", key:"定規",
+    catch:"自分の物差しで、きっちり進みたい。",
+    persona:"マイペースで几帳面、自分なりの基準やこだわりを大切にする研究タイプ。納得できれば深く突き詰められるが、急かされたり雑に進められるのは苦手。ルールと裁量のバランスが取れた環境が合う。",
+    s:["正確さと几帳面さ","好きを突き詰める探究心", "納得いくまで突き詰める、精度の高さ"], tags:["マイペース","几帳面","研究熱心"], aru:"急かされると、とたんに力が出せなくなる。", stats:[2,2,4,3,2], style:["自分のルールと段取りを、きっちり守る","品質には妥協せず、納得いくまで調整する"], motiv:"好きなテーマを、納得いくまで突き詰められるとき。", env:"ルールと裁量のバランスが取れた、精密さが活きる仕事。", pitfall:"急かされると、とたんに力を出せなくなる。", best:"compass", bestR:"お互いのこだわりを尊重し合える。", caution:"marker", cautionR:"マイペース同士で衝突しやすい。" },
+};
+
+const STAT_LABELS=["行動力","協調性","安定感","創造力","統率力"];
+
+/* ---------- simple line-icons (svg) ---------- */
+const ICON = {
+  pen:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="24,19 40,19 32,7" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="18" width="20" height="36" rx="8" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><circle cx="28.5" cy="34" r="2.4" fill="#2C3A52"/><circle cx="35.5" cy="34" r="2.4" fill="#2C3A52"/><path d="M28.5 40 Q32 43.6 35.5 40" fill="none" stroke="#2C3A52" stroke-width="2.3" stroke-linecap="round"/><circle cx="25" cy="39" r="1.8" fill="#F2795B" fill-opacity=".45"/><circle cx="39" cy="39" r="1.8" fill="#F2795B" fill-opacity=".45"/></svg>`,
+  marker:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="24,20 40,20 38,8 26,8" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="19" width="24" height="35" rx="8" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><circle cx="28" cy="35" r="2.5" fill="#2C3A52"/><circle cx="36" cy="35" r="2.5" fill="#2C3A52"/><path d="M28 41 Q32 45 36 41" fill="none" stroke="#2C3A52" stroke-width="2.3" stroke-linecap="round"/><circle cx="24.5" cy="40" r="1.8" fill="#F2795B" fill-opacity=".45"/><circle cx="39.5" cy="40" r="1.8" fill="#F2795B" fill-opacity=".45"/></svg>`,
+  sticky:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M14 14 H42 L50 22 V50 H14 Z" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3" stroke-linejoin="round"/><path d="M42 14 V22 H50" fill="none" stroke="CUR" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="32" r="2.5" fill="#2C3A52"/><circle cx="37" cy="32" r="2.5" fill="#2C3A52"/><path d="M27 38 Q32 42 37 38" fill="none" stroke="#2C3A52" stroke-width="2.3" stroke-linecap="round"/><circle cx="22.5" cy="37" r="1.8" fill="#F2795B" fill-opacity=".45"/><circle cx="41.5" cy="37" r="1.8" fill="#F2795B" fill-opacity=".45"/></svg>`,
+  glue:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="11" width="16" height="16" rx="4" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><rect x="21" y="26" width="22" height="28" rx="6" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><circle cx="28" cy="39" r="2.5" fill="#2C3A52"/><circle cx="36" cy="39" r="2.5" fill="#2C3A52"/><path d="M28 45 Q32 49 36 45" fill="none" stroke="#2C3A52" stroke-width="2.3" stroke-linecap="round"/><circle cx="24.5" cy="44" r="1.8" fill="#F2795B" fill-opacity=".45"/><circle cx="39.5" cy="44" r="1.8" fill="#F2795B" fill-opacity=".45"/></svg>`,
+  correct:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="44,29 56,24 56,40 44,35" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3" stroke-linejoin="round"/><rect x="9" y="21" width="38" height="25" rx="12" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><circle cx="22" cy="32" r="7" fill="#fff" stroke="CUR" stroke-width="2.6"/><circle cx="38" cy="32" r="5" fill="#fff" stroke="CUR" stroke-width="2.6"/><circle cx="22" cy="33" r="3" fill="#2C3A52"/><circle cx="38" cy="33" r="2.3" fill="#2C3A52"/><path d="M24 41 Q30 44 36 41" fill="none" stroke="#2C3A52" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  pencil:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="23,22 41,22 32,8" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3" stroke-linejoin="round"/><polygon points="29.5,13 34.5,13 32,8" fill="#2C3A52"/><rect x="23" y="22" width="18" height="32" rx="4" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><path d="M23 48 H41" fill="none" stroke="CUR" stroke-width="2.4"/><circle cx="28.5" cy="35" r="2.4" fill="#2C3A52"/><circle cx="35.5" cy="35" r="2.4" fill="#2C3A52"/><path d="M28.5 41 Q32 44.5 35.5 41" fill="none" stroke="#2C3A52" stroke-width="2.3" stroke-linecap="round"/><circle cx="25" cy="40" r="1.7" fill="#F2795B" fill-opacity=".45"/><circle cx="39" cy="40" r="1.7" fill="#F2795B" fill-opacity=".45"/></svg>`,
+  compass:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M29 21 L18 52" fill="none" stroke="CUR" stroke-width="3" stroke-linecap="round"/><path d="M35 21 L46 52" fill="none" stroke="CUR" stroke-width="3" stroke-linecap="round"/><path d="M18 52 l4 -5" fill="none" stroke="CUR" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="15" r="10" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><circle cx="28.5" cy="14" r="2.3" fill="#2C3A52"/><circle cx="35.5" cy="14" r="2.3" fill="#2C3A52"/><path d="M28.5 19 Q32 22 35.5 19" fill="none" stroke="#2C3A52" stroke-width="2.2" stroke-linecap="round"/><circle cx="25.5" cy="18" r="1.7" fill="#F2795B" fill-opacity=".45"/><circle cx="38.5" cy="18" r="1.7" fill="#F2795B" fill-opacity=".45"/></svg>`,
+  scissors:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M30 30 L22 52" fill="none" stroke="CUR" stroke-width="3" stroke-linecap="round"/><path d="M34 30 L42 52" fill="none" stroke="CUR" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="20" r="8" fill="#fff" stroke="CUR" stroke-width="3"/><circle cx="42" cy="20" r="8" fill="#fff" stroke="CUR" stroke-width="3"/><circle cx="22" cy="20" r="3.2" fill="#2C3A52"/><circle cx="42" cy="20" r="3.2" fill="#2C3A52"/><circle cx="32" cy="30" r="2.4" fill="CUR"/><path d="M28 37 Q32 40 36 37" fill="none" stroke="#2C3A52" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  stapler:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="11" y="43" width="46" height="10" rx="5" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><rect x="12" y="27" width="40" height="13" rx="6" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><circle cx="50" cy="40" r="2.6" fill="CUR"/><circle cx="24" cy="33.5" r="2.4" fill="#2C3A52"/><circle cx="32" cy="33.5" r="2.4" fill="#2C3A52"/><path d="M24 38 Q28 41 32 38" fill="none" stroke="#2C3A52" stroke-width="2.2" stroke-linecap="round"/><circle cx="20.5" cy="37.5" r="1.7" fill="#F2795B" fill-opacity=".45"/><circle cx="35.5" cy="37.5" r="1.7" fill="#F2795B" fill-opacity=".45"/></svg>`,
+  mechpen:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="29" y="9" width="6" height="7" rx="2" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="2.6"/><rect x="24" y="15" width="16" height="38" rx="7" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><polygon points="29,53 35,53 32,60" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3" stroke-linejoin="round"/><path d="M40 21 V33" fill="none" stroke="CUR" stroke-width="2.6" stroke-linecap="round"/><circle cx="29" cy="31" r="2.2" fill="#2C3A52"/><circle cx="35" cy="31" r="2.2" fill="#2C3A52"/><path d="M29 36 Q32 39 35 36" fill="none" stroke="#2C3A52" stroke-width="2.1" stroke-linecap="round"/><circle cx="26" cy="35" r="1.5" fill="#F2795B" fill-opacity=".45"/><circle cx="38" cy="35" r="1.5" fill="#F2795B" fill-opacity=".45"/></svg>`,
+  eraser:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="18" width="40" height="30" rx="8" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><path d="M12 40 H52" fill="none" stroke="CUR" stroke-width="3"/><circle cx="26" cy="29" r="2.7" fill="#2C3A52"/><circle cx="38" cy="29" r="2.7" fill="#2C3A52"/><path d="M26 34.5 Q32 38.5 38 34.5" fill="none" stroke="#2C3A52" stroke-width="2.3" stroke-linecap="round"/><circle cx="21" cy="33.5" r="2" fill="#F2795B" fill-opacity=".45"/><circle cx="43" cy="33.5" r="2" fill="#F2795B" fill-opacity=".45"/></svg>`,
+  ruler:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="22" width="48" height="20" rx="6" fill="CUR" fill-opacity=".15" stroke="CUR" stroke-width="3"/><path d="M34 22 V29 M40 22 V27 M46 22 V29 M52 22 V27" fill="none" stroke="CUR" stroke-width="2.3" stroke-linecap="round"/><circle cx="17" cy="31" r="2.4" fill="#2C3A52"/><circle cx="25" cy="31" r="2.4" fill="#2C3A52"/><path d="M17 36 Q21 39 25 36" fill="none" stroke="#2C3A52" stroke-width="2.2" stroke-linecap="round"/><circle cx="13.5" cy="35" r="1.6" fill="#F2795B" fill-opacity=".45"/><circle cx="28.5" cy="35" r="1.6" fill="#F2795B" fill-opacity=".45"/></svg>`,
+};
+const ADVISOR={
+  name:"アカリ先生", role:"転職アドバイザー", tagline:"あなたの次の一歩を、照らすよ。",
+  svg:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 4 V9 M15 11 l3.5 3.5 M49 11 l-3.5 3.5 M7 24 h5 M57 24 h-5" fill="none" stroke="#E6A23C" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="27" r="15" fill="#E6A23C" fill-opacity=".16" stroke="#E6A23C" stroke-width="3"/><rect x="25" y="40" width="14" height="5" rx="1.5" fill="#E6A23C" fill-opacity=".16" stroke="#E6A23C" stroke-width="2.6"/><rect x="26" y="45" width="12" height="8" rx="2" fill="#E6A23C" fill-opacity=".16" stroke="#E6A23C" stroke-width="2.6"/><path d="M28 49 H36" fill="none" stroke="#E6A23C" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="26" r="2.6" fill="#2C3A52"/><circle cx="37" cy="26" r="2.6" fill="#2C3A52"/><path d="M27 32 Q32 36 37 32" fill="none" stroke="#2C3A52" stroke-width="2.4" stroke-linecap="round"/><circle cx="22.5" cy="31" r="2" fill="#F2795B" fill-opacity=".45"/><circle cx="41.5" cy="31" r="2" fill="#F2795B" fill-opacity=".45"/></svg>`
+};
+
+const ADVICE={
+ pen:{targets:"ブランド力やプロダクトの世界観で勝負できる企業・職種へ。裁量があり、見せ方やデザイン性が評価される環境だと一気に伸びます。",
+   howto:"“なんとなく良さそう”ではなく、誰と・何を作るかで選ぶこと。職務経歴書もアウトプットの見せ方にこだわると刺さります。",
+   ng:"条件の良さだけで決めると、ダサさを感じた瞬間に冷めてしまいます。",
+   cheer:"あなたの『美意識』は立派なスキル。妥協しない会社選びでいきましょう。"},
+ marker:{targets:"企画・クリエイティブ・新規事業など、自由度と余白の大きい仕事へ。ルールでガチガチの現場は避けましょう。",
+   howto:"“裁量がどれだけあるか”を面接で必ず確認。待遇より『任せてもらえるか』が、あなたの満足度を左右します。",
+   ng:"勢いだけで応募すると、入社後に窮屈さで失速しがちです。",
+   cheer:"ノッたときのあなたは無敵。その瞬間を活かせる環境を選ぼう。"},
+ sticky:{targets:"チームで人を支える仕事（CS・人事・コーディネーター・サポート職など）へ。感謝が見える環境で輝きます。",
+   howto:"“個人ノルマ型”より“チーム評価型”を狙うこと。面接では社風や人間関係の空気を重点的にチェックを。",
+   ng:"求人票の良さに惹かれて、ギスギスした現場を選ばないように。",
+   cheer:"あなたの気くばりは、どんなチームでも宝物。安心できる場所を。"},
+ glue:{targets:"腰を据えて信頼を積める安定企業・長期で価値が出る仕事へ。短期で成果を急がせる環境は不向きです。",
+   howto:"転職は“勢い”より“納得”で。エージェントには「長く働ける環境」を最優先条件として明確に伝えましょう。",
+   ng:"急かされて即決すると、ペースの合わない職場でしんどくなります。",
+   cheer:"じっくり選んで大丈夫。あなたの信頼は、時間が味方します。"},
+ correct:{targets:"変化が多く、成果がすぐ評価される環境へ。営業・企画・ベンチャーなど、テンポの速い仕事が合います。",
+   howto:"“褒めて伸ばす文化か”を見極めて。複数社を同時に進め、勢いに乗って決めるのがあなた向きです。",
+   ng:"単調なルーティン中心の職場を選ぶと、飽きて長続きしません。",
+   cheer:"切り替えの速さは才能。楽しめる現場を選べば無敵です。"},
+ pencil:{targets:"育成文化があり、心理的安全性の高い環境へ。未経験OK・研修が手厚い会社だと、素直さが活きます。",
+   howto:"面接では“上司や面接官の人柄”を最優先に。条件より「ここなら安心して頑張れそう」を信じてOKです。",
+   ng:"ピリついた空気の現場に飛び込むと、消耗してしまいます。",
+   cheer:"あなたの素直さは最強の伸びしろ。応援される場所を選ぼう。"},
+ compass:{targets:"専門性で勝負できるスペシャリスト枠・裁量の大きい職へ。あなたの“こだわり”が評価される環境を。",
+   howto:"“専門職採用か”“自分の手順で進められるか”を軸に。広く浅くではなく、強みの一点突破でアピールを。",
+   ng:"同調圧力やベタつく人間関係の強い職場は、力を出しにくくなります。",
+   cheer:"群れなくていい。あなたの深さが武器になる場所が、必ずあります。"},
+ scissors:{targets:"実力主義で、裁量を持って動けるポジションへ。マネジメントやリーダー職、成果が評価に直結する環境が合います。",
+   howto:"“自分の判断で動ける範囲”を必ず確認。年収だけでなく、任される権限の大きさで選ぶと満足度が上がります。",
+   ng:"実力が正当に評価されない・軽く扱われる環境は、ストレスの元です。",
+   cheer:"あなたの決断力はリーダーの資質。任せてもらえる場所へ。"},
+ stapler:{targets:"チームの要になれるマネジメント・まとめ役へ。人を育て、束ねる役割で力を発揮します。",
+   howto:"“任せる文化があるか”を確認。抱え込みがちなので、サポート体制のある組織を選ぶと安心です。",
+   ng:"全部を背負える環境だと、燃え尽きるリスクがあります。",
+   cheer:"あなたの面倒見は、チームを動かす力。頼られる場所で輝こう。"},
+ mechpen:{targets:"目標が次々生まれる成長フェーズの組織へ。スピードと行動量が評価される営業・事業開発などが合います。",
+   howto:"“停滞していない会社か”を見極めて。複数並行でスピーディに進め、勢いを止めないのがコツです。",
+   ng:"成果が見えにくい・変化の少ない職場だと、飽きて続きません。",
+   cheer:"走り出しの速さは大きな武器。次のゴールがある場所を選ぼう。"},
+ eraser:{targets:"丁寧さと継続が評価される専門・職人系へ。腰を据えて積み上げられる環境が向いています。",
+   howto:"“じっくり育てる文化か”を確認。慎重派なので、早めに情報収集を始めて、機会を逃さないこと。",
+   ng:"腰が重くて動けないうちに、良い求人を逃しがちです。",
+   cheer:"コツコツが最強の実績に。あなたの粘りが活きる場所へ。"},
+ ruler:{targets:"正確さや品質が重視される、精密な仕事へ。ルールと裁量のバランスが取れた環境が合います。",
+   howto:"“自分の段取りで進められるか”を確認。納得できるまで調べてから動く、あなたのスタイルでOKです。",
+   ng:"スピード最優先・雑に進める職場だと、力を出しにくくなります。",
+   cheer:"あなたの几帳面さは信頼の源。こだわりを尊重される場所へ。"}
+};
+
+function svg(t){return ICON[t].replace(/CUR/g,TYPES[t].color);}
+
+/* ---------- birthdate → type (database-backed) ---------- */
+/* 番号(1-60) → タイプキーの内部対応表。生年月日から導出した運命数で参照する。 */
+const NO2TYPE=[null,
+ "mechpen","glue","correct","ruler","pen","stapler","mechpen","glue","correct","ruler",
+ "pencil","eraser","compass","sticky","correct","ruler","pencil","eraser","compass","sticky",
+ "marker","marker","sticky","compass","compass","sticky","marker","marker","sticky","compass",
+ "eraser","pencil","ruler","correct","sticky","compass","eraser","pencil","ruler","correct",
+ "glue","mechpen","stapler","pen","ruler","correct","glue","mechpen","stapler","pen",
+ "scissors","scissors","pen","stapler","stapler","pen","scissors","scissors","pen","stapler"];
+
+const EPOCH=Date.UTC(1900,0,1), CALI=11;
+function typeFromDate(y,m,d){
+  const days=Math.round((Date.UTC(y,m-1,d)-EPOCH)/86400000);
+  let no=((days+CALI)%60+60)%60; if(no===0)no=60;
+  return NO2TYPE[no];
+}
+
+const $=id=>document.getElementById(id);
+function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));$("view-"+v).classList.add("on");window.scrollTo({top:0,behavior:"smooth"});}
+
+/* decorative pens on top */
+(function(){$("startPens").innerHTML=Object.keys(TYPES).map(k=>`<span class="pchip">${svg(k)}</span>`).join("");})();
+
+/* populate year/month/day selects */
+(function(){
+  const ny=$("inYear"),nm=$("inMonth"),nd=$("inDay"),now=new Date().getFullYear();
+  ny.innerHTML='<option value="" disabled selected>----</option>';
+  for(let y=now;y>=1940;y--) ny.insertAdjacentHTML("beforeend",`<option value="${y}">${y}年</option>`);
+  nm.innerHTML='<option value="" disabled selected>--</option>';
+  for(let m=1;m<=12;m++) nm.insertAdjacentHTML("beforeend",`<option value="${m}">${m}月</option>`);
+  nd.innerHTML='<option value="" disabled selected>--</option>';
+  for(let d=1;d<=31;d++) nd.insertAdjacentHTML("beforeend",`<option value="${d}">${d}日</option>`);
+})();
+
+/* gender selection */
+let gender=null;
+document.querySelectorAll("#genderRow .gbtn").forEach(b=>{
+  b.addEventListener("click",()=>{
+    gender=b.dataset.g;
+    document.querySelectorAll("#genderRow .gbtn").forEach(x=>x.classList.toggle("on",x===b));
+    $("formErr").textContent="";
+  });
+});
+
+function diagnose(){
+  const y=+$("inYear").value, m=+$("inMonth").value, d=+$("inDay").value, err=$("formErr");
+  if(!y||!m||!d){err.textContent="生年月日をすべて選んでください。";return;}
+  const chk=new Date(y,m-1,d);
+  if(chk.getFullYear()!==y||chk.getMonth()!==m-1||chk.getDate()!==d){
+    err.textContent="その日付は存在しないみたいです。もう一度ご確認ください。";return;
+  }
+  if(!gender){err.textContent="性別を選んでください。";return;}
+  err.textContent="";
+  showResult(typeFromDate(y,m,d));
+}
+
+let resultType=null;
+let sharedView=false;
+function showResult(t, fromShare){
+  resultType=t; sharedView=!!fromShare;
+  const d=TYPES[t];
+  $("rIcon").innerHTML=svg(t);
+  $("rName").innerHTML=`${d.name}<small>あなたを表す“仕事の相棒”</small>`;
+  $("rCatch").textContent="“"+d.catch+"”";
+  $("rPersona").textContent=d.persona;
+  $("rTags").innerHTML=d.tags.map(x=>`<span class="tag">${x}</span>`).join("");
+  $("rStrengths").innerHTML=d.s.map(x=>`<li>${x}</li>`).join("");
+  $("rStats").innerHTML=d.stats.map((v,i)=>`<div class="stat"><span class="stat-l">${STAT_LABELS[i]}</span><span class="stat-bar"><i style="width:${v/5*100}%"></i></span></div>`).join("");
+  $("rStyle").innerHTML=d.style.map(x=>`<li>${x}</li>`).join("");
+  $("rMotiv").textContent=d.motiv;
+  $("rAru").textContent=d.aru;
+  $("rEnv").textContent=d.env;
+  $("rPitfall").textContent=d.pitfall;
+  const bt=TYPES[d.best], ct=TYPES[d.caution];
+  $("rMatch").innerHTML=
+    `<div class="m good"><span class="mi">${svg(d.best)}</span><div class="mt">`+
+    `<div class="badge">◎ 相性ぴったり</div><div class="mn">${bt.name}</div><div class="mr">${d.bestR}</div></div></div>`+
+    `<div class="m warn"><span class="mi">${svg(d.caution)}</span><div class="mt">`+
+    `<div class="badge">⚡ ちょっと要注意</div><div class="mn">${ct.name}</div><div class="mr">${d.cautionR}</div></div></div>`;
+  $("rKeyword").textContent="「"+d.key+"」";
+  $("lineBtn").href=LINE_URL;
+  $("sharedNote").style.display = fromShare ? "block" : "none";
+  $("restartBtn").textContent = fromShare ? "自分のシゴトモを診断する" : "もう一度診断する";
+  if(!navigator.share){ const n=$("sNative"); if(n) n.style.display="none"; }
+  show("result");
+}
+
+function restart(){
+  try{ history.replaceState({},"",location.pathname); }catch(e){}
+  sharedView=false;
+  show("start");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- sharing ---------- */
+function shareData(){
+  const d=TYPES[resultType];
+  const custom = SHARE_URL && SHARE_URL.indexOf("example.com")<0;
+  const base = custom ? SHARE_URL : (location.origin+location.pathname);
+  const url = base + (base.indexOf("?")<0?"?":"&") + "t=" + resultType;
+  const text = `私のシゴトモは【${d.name}】でした📝\n“${d.catch}”\nあなたのシゴトモは？`;
+  return {text,url,d};
+}
+function shareNative(){
+  const {text,url}=shareData();
+  if(navigator.share){ navigator.share({title:"シゴトモ診断",text,url}).catch(()=>{}); }
+  else { copyLink(); }
+}
+function shareX(){
+  const {text,url}=shareData();
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text+"\n#シゴトモ診断")}&url=${encodeURIComponent(url)}`,"_blank","noopener");
+}
+function shareLine(){
+  const {url}=shareData();
+  window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`,"_blank","noopener");
+}
+async function copyLink(){
+  const {url}=shareData();
+  try{ await navigator.clipboard.writeText(url); }
+  catch(e){
+    const ta=document.createElement("textarea");
+    ta.value=url; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand("copy"); }catch(_){}
+    document.body.removeChild(ta);
+  }
+  const btn=$("sCopy"), lbl=$("copyLbl");
+  if(btn){ btn.classList.add("copied"); lbl.textContent="コピー済"; }
+  setTimeout(()=>{ if(btn){ btn.classList.remove("copied"); lbl.textContent="リンク"; } },1800);
+}
+
+/* render the character gallery */
+function renderGallery(){
+  $("galleryGrid").innerHTML=Object.keys(TYPES).map(k=>{
+    const d=TYPES[k];
+    return `<div class="gcard"><span class="gi">${svg(k)}</span>`+
+      `<div class="gt"><div class="gn">${d.name}</div>`+
+      `<div class="gc">“${d.catch}”</div>`+
+      `<div class="gtags">${d.tags.map(t=>`<span>${t}</span>`).join("")}</div></div></div>`;
+  }).join("");
+}
+renderGallery();
+
+/* ---------- career advice (アカリ先生) ---------- */
+(function(){
+  $("advisorIc").innerHTML=ADVISOR.svg;
+  $("advisorNm").textContent=ADVISOR.name;
+  $("advisorRole").textContent=ADVISOR.role+" / デスクライトの灯";
+  $("advisorLead").innerHTML=`“${ADVISOR.tagline}”<br>タイプごとに、向いている転職のヒントを話すね。`;
+  $("lineBtn2").href=LINE_URL;
+})();
+
+function renderCareer(t){
+  if(!TYPES[t]) t=Object.keys(TYPES)[0];
+  $("careerTabs").innerHTML=Object.keys(TYPES).map(k=>
+    `<button class="ctab${k===t?' on':''}" onclick="renderCareer('${k}')" aria-label="${TYPES[k].name}">${svg(k)}</button>`).join("");
+  const a=ADVICE[t], d=TYPES[t];
+  $("adviceBox").innerHTML=
+    `<div class="advice-head"><span class="advice-ic">${svg(t)}</span><div>`+
+    `<div class="advice-for">${d.name} さんへ</div>`+
+    `<div class="advice-sub">アカリ先生からの転職アドバイス</div></div></div>`+
+    `<span class="sec-tag mint">こんな転職が向いています</span><p class="body-txt">${a.targets}</p>`+
+    `<span class="sec-tag">転職活動のコツ</span><p class="body-txt">${a.howto}</p>`+
+    `<span class="sec-tag">やりがちなNG</span><p class="body-txt warn">${a.ng}</p>`+
+    `<p class="advice-cheer">💡 ${a.cheer}</p>`;
+  // keep active tab in view
+  const on=document.querySelector(".ctab.on"); if(on&&on.scrollIntoView) on.scrollIntoView({inline:"center",block:"nearest"});
+}
+function openCareer(t){ renderCareer(t); show("career"); }
+
+/* open a shared result link / gallery / career directly */
+(function(){
+  const q=new URLSearchParams(location.search);
+  const t=q.get("t");
+  if(t && TYPES[t]){ showResult(t, true); return; }
+  const adv=q.get("advice");
+  if(adv){ openCareer(TYPES[adv]?adv:Object.keys(TYPES)[0]); return; }
+  const v=q.get("view");
+  if(v==="gallery"){ show("gallery"); }
+  else if(v==="career"){ openCareer(Object.keys(TYPES)[0]); }
+})();
+</script>
+</body>
+</html>
