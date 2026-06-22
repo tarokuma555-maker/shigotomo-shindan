@@ -384,6 +384,17 @@
   @media (prefers-reduced-motion:reduce){
     .view.on,.pop,.bar i{animation:none!important;transition:none!important;}
   }
+
+  /* ---------- character images (replace svg icons) ---------- */
+  .cimg{display:block;width:auto;object-fit:contain;}
+  .pchip .cimg{height:42px;}
+  .ctab .cimg{height:40px;}
+  .advice-ic .cimg{height:46px;}
+  .gcard .gi{width:64px;height:64px;}
+  .gcard .gi .cimg{height:58px;}
+  .match .m .mi .cimg{height:38px;}
+  .res-icon{width:100%;height:auto;}
+  .res-icon .cimg{height:150px;}
 </style>
 </head>
 <body>
@@ -672,7 +683,8 @@ const ADVICE={
    cheer:"あなたの几帳面さは信頼の源。こだわりを尊重される場所へ。"}
 };
 
-function svg(t){return ICON[t].replace(/CUR/g,TYPES[t].color);}
+/* キャラクターは画像（img/<type>.png）で描画。旧SVG(ICON)はフォールバック用に残置。 */
+function svg(t){return `<img class="cimg" src="img/${t}.png" alt="${TYPES[t].name}" loading="lazy">`;}
 
 /* ---------- birthdate → type (database-backed) ---------- */
 /* 番号(1-60) → タイプキーの内部対応表。生年月日から導出した運命数で参照する。 */
